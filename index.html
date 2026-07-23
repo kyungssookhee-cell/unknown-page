@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>데이터 대시보드</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #f4f6f8; }
+    .container { max-width: 800px; margin: 0 auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h2 { text-align: center; color: #333; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📊 실시간 데이터 대시보드</h2>
+    <canvas id="myChart"></canvas>
+  </div>
+
+  <script>
+    Papa.parse("data.csv", {
+      download: true,
+      header: true,
+      complete: function(results) {
+        const data = results.data;
+        // 첫 번째 열을 X축, 두 번째 열을 Y축(값)으로 사용합니다.
+        const labels = data.map(row => row[Object.keys(row)[0]]);
+        const values = data.map(row => row[Object.keys(row)[1]]);
+
+        const ctx = document.getElementById('myChart').getContext('2d');
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: Object.keys(data[0])[1] || '수치',
+              data: values,
+              backgroundColor: '#4A90E2'
+            }]
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
