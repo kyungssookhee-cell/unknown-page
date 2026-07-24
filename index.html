@@ -4,12 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>전분기 및 전년동기 대비 부가가치세 분석 대시보드</title>
-  <!-- Pretendard 웹폰트 적용 -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
       --primary: #1e3a8a;
-      --primary-light: #eff6ff;
       --bg: #f8fafc;
       --card-bg: #ffffff;
       --border: #cbd5e1;
@@ -18,19 +16,17 @@
       --text-main: #334155;
       --text-muted: #64748b;
       --red: #dc2626;
-      --red-bg: #fef2f2;
       --blue: #2563eb;
     }
 
     * { box-sizing: border-box; }
 
     body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
       background-color: var(--bg);
       margin: 0;
       padding: 24px;
       color: var(--text-main);
-      -webkit-font-smoothing: antialiased;
     }
 
     .dashboard-container {
@@ -39,11 +35,10 @@
       background: var(--card-bg);
       padding: 36px;
       border-radius: 16px;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
       border: 1px solid var(--border-light);
     }
 
-    /* Header */
     .header-info {
       display: flex;
       justify-content: space-between;
@@ -57,7 +52,6 @@
       font-size: 28px;
       font-weight: 700;
       color: var(--text-dark);
-      letter-spacing: -0.5px;
     }
     .header-meta {
       text-align: right;
@@ -67,16 +61,12 @@
       line-height: 1.5;
     }
 
-    /* Summary KPI Cards */
     .summary-section { margin-bottom: 32px; }
     .section-title {
       font-size: 16px;
       font-weight: 700;
       margin-bottom: 12px;
       color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
     .kpi-grid {
       display: grid;
@@ -89,12 +79,6 @@
       border-radius: 10px;
       padding: 18px;
       background: #fafafa;
-      transition: all 0.2s ease;
-    }
-    .kpi-card:hover {
-      background: #ffffff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.08);
     }
     .kpi-title {
       font-size: 14px;
@@ -108,7 +92,6 @@
     .kpi-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       padding: 4px 0;
       font-size: 14px;
     }
@@ -117,14 +100,12 @@
     .text-red { color: var(--red); }
     .text-blue { color: var(--blue); }
 
-    /* Data Tables */
     .table-section { margin-bottom: 36px; }
     .unit-text {
       text-align: right;
       font-size: 13px;
       color: var(--text-muted);
       margin-bottom: 8px;
-      font-weight: 500;
     }
     .table-title {
       font-size: 15px;
@@ -134,7 +115,6 @@
       border-left: 5px solid var(--primary);
       margin-bottom: 10px;
       color: var(--text-dark);
-      border-radius: 0 6px 6px 0;
     }
     table {
       width: 100%;
@@ -147,44 +127,30 @@
     th, td {
       border: 1px solid var(--border);
       padding: 9px 12px;
-      line-height: 1.4;
     }
     th {
       background-color: #f8fafc;
       color: var(--text-dark);
       font-weight: 700;
       text-align: center;
-      vertical-align: middle;
     }
     td.text-center { text-align: center; }
-    td.text-left { text-align: left; }
     tr.bg-total {
       background-color: #fef2f2;
       font-weight: 700;
     }
-    tr.bg-total td {
-      border-top: 2px solid #fca5a5;
-      border-bottom: 2px solid #fca5a5;
-    }
-    tbody tr:hover { background-color: #f8fafc; }
-    tr.bg-total:hover { background-color: #fee2e2; }
 
-    /* Report Box */
     .report-box {
       background-color: #fefce8;
       border: 1px solid #fef08a;
       border-radius: 12px;
       padding: 24px;
-      box-shadow: 0 2px 8px rgba(234, 179, 8, 0.05);
     }
     .report-title {
       font-size: 17px;
       font-weight: 700;
       color: #854d0e;
       margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
     .report-content {
       font-size: 14px;
@@ -193,26 +159,14 @@
     }
     .report-group { margin-bottom: 14px; }
     .report-item { margin-bottom: 4px; font-weight: 500; }
-    .sub-item {
-      margin-left: 20px;
-      color: #475569;
-      font-size: 13.5px;
-    }
+    .sub-item { margin-left: 20px; color: #475569; font-size: 13.5px; }
     .highlight-red { color: var(--red); font-weight: 700; }
     .highlight-blue { color: var(--blue); font-weight: 700; }
-
-    /* Print settings */
-    @media print {
-      body { background-color: #ffffff; padding: 0; }
-      .dashboard-container { box-shadow: none; border: none; padding: 0; width: 100%; max-width: 100%; }
-      .kpi-card:hover { box-shadow: none; }
-    }
   </style>
 </head>
 <body>
 
   <div class="dashboard-container">
-    <!-- 헤더 영역 -->
     <div class="header-info">
       <h1>전분기 및 전년동기 대비 부가가치세 분석</h1>
       <div class="header-meta">
@@ -221,9 +175,7 @@
       </div>
     </div>
 
-    <!-- 요약지표 (KPI) -->
     <div class="summary-section">
-      <!-- 2026년 1기 예정 vs 1기 확정 (직전 분기 대비) -->
       <div class="section-title">📊 &lt;2026년 1기 예정 vs 2026년 1기 확정 (직전 분기 대비)&gt;</div>
       <div class="kpi-grid">
         <div class="kpi-card">
@@ -243,7 +195,6 @@
         </div>
       </div>
 
-      <!-- 2025년 1기 확정 vs 2026년 1기 확정 (전년 동기 대비) -->
       <div class="section-title">📈 &lt;2025년 1기 확정 vs 2026년 1기 확정 (전년 동기 대비)&gt;</div>
       <div class="kpi-grid">
         <div class="kpi-card">
@@ -264,11 +215,9 @@
       </div>
     </div>
 
-    <!-- 데이터 테이블 섹션 -->
     <div class="table-section">
       <div class="unit-text">(단위: 원)</div>
 
-      <!-- 1. 당기 신고 (2026년 1기 확정) -->
       <div class="table-title">■ 2026년 1기 확정 (기간 : 2026-04-01 ~ 2026-06-30)</div>
       <table>
         <thead>
@@ -342,7 +291,6 @@
         </tbody>
       </table>
 
-      <!-- 2. 전분기 (2026년 1기 예정) -->
       <div class="table-title">■ 전분기_2026년 1기 예정 (기간 : 2026-01-01 ~ 2026-03-31)</div>
       <table>
         <thead>
@@ -407,7 +355,6 @@
         </tbody>
       </table>
 
-      <!-- 3. 전년동기 (2025년 1기 확정) -->
       <div class="table-title">■ 전년동기_2025년 1기 확정 (기간 : 2025-04-01 ~ 2025-06-30)</div>
       <table>
         <thead>
@@ -473,7 +420,6 @@
       </table>
     </div>
 
-    <!-- 하단 보고서 서머리 박스 -->
     <div class="report-box">
       <div class="report-title">📌 부가세 신고 관련 주요 보고사항</div>
       <div class="report-content">
@@ -500,7 +446,7 @@
             • <strong>신고 마감 일정:</strong> 2026년 1기 확정 부가세 납부 및 환급 신고 마감일은 2026년 7월 27일이며 정상 완료하였습니다.
           </div>
           <div class="report-item" style="font-size: 14.5px; margin-top: 6px;">
-            ※ <strong>1기 확정 최종 환급세액(납부세액):</strong> <span class="highlight-red">752,786,791 원 환급 예정</span>으로, 전분기(278,290,688 원 납부) 대비 차량운반구 매입 대폭 증가에 따라 <span class="highlight-red">1,031,077,479 원 환급 전환(납부세액 감소)</span>되었습니다.
+            ※ <strong>1기 확정 최종 환급세액(납부세액):</strong> <span class="highlight-red">752,786,791 원 환급 예정</span>으로, 전분기 대비 차량운반구 매입 대폭 증가에 따라 <span class="highlight-red">1,031,077,479 원 환급 전환</span>되었습니다.
           </div>
         </div>
       </div>
@@ -510,11 +456,3 @@
 
 </body>
 </html>
-```eof
-
-요청하신 부가가치세 분석 대시보드 코드를 정돈하여 수정 완료했습니다.
-
-### 주요 수정사항:
-1. **수치 오타 및 표기 정정**: 보고서 서머리 박스의 매입 공급가액 금액 오타(`46,238,635,747` ➔ `46,299,481,625`)를 정정하고 매출/매입 세액 표기를 정확히 매칭했습니다.
-2. **시각적 완성도 강화**: Pretendard 웹폰트와 고대비 색상을 적용해 가독성을 높였으며, 숫자의 가독성을 위한 고정 폭 수치(tnum) 레이아웃 및 Hover 효과를 추가했습니다.
-3. **인쇄/PDF 호환**: 브라우저 인쇄(`Ctrl + P`) 시 여백이나 그림자가 깨지지 않도록 미디어 쿼리가 적용되어 있습니다.
